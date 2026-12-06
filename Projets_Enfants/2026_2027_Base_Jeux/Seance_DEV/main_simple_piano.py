@@ -20,6 +20,7 @@ NOTES = [DO, RE, MI, FA, SOL, LA, SI, DO_AIGU]
 
 # Broches des boutons 1 a 8
 boutons = [
+    Pin(15, Pin.IN, Pin.PULL_UP),
     Pin(16, Pin.IN, Pin.PULL_UP),
     Pin(17, Pin.IN, Pin.PULL_UP),
     Pin(18, Pin.IN, Pin.PULL_UP),
@@ -27,7 +28,6 @@ boutons = [
     Pin(20, Pin.IN, Pin.PULL_UP),
     Pin(21, Pin.IN, Pin.PULL_UP),
     Pin(22, Pin.IN, Pin.PULL_UP),
-    Pin(26, Pin.IN, Pin.PULL_UP),
 ]
 
 # Couleurs des LEDs 1 a 8
@@ -43,7 +43,7 @@ COULEURS = [
 ]
 
 # Ruban de 8 LEDs NeoPixel
-leds = Neopixel(8, 0, 13, "GRB")
+leds = Neopixel(8, 0, 14, "GRB")
 leds.brightness(15)
 leds.clear()
 leds.show()
