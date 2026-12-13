@@ -5,11 +5,11 @@ from neopixel import Neopixel
 #    def show()
 #    def clear()
 import time
+from constantes import PIN_NEOPIXEL
 
 # declaration du ruban de leds
 NOMBRE_LEDS = 2
-NUMERO_GPIO = 13
-leds = Neopixel(NOMBRE_LEDS, 0, NUMERO_GPIO, "GRB")
+leds = Neopixel(NOMBRE_LEDS, 0, PIN_NEOPIXEL, "GRB")
 
 # declaration de quelques couleurs (R,G,B) min 0 max 255
 rouge = (255,0,0)

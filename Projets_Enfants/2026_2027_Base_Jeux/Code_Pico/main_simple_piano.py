@@ -3,6 +3,11 @@ import struct
 import time
 from machine import I2S, Pin
 from neopixel import Neopixel
+from constantes import (
+    PIN_BP1, PIN_BP2, PIN_BP3, PIN_BP4,
+    PIN_BP5, PIN_BP6, PIN_BP7, PIN_BP8,
+    PIN_SON_I2S_SCK, PIN_SON_I2S_WS, PIN_SON_I2S_SD, PIN_NEOPIXEL
+)
 
 
 # Frequences des notes
@@ -18,16 +23,16 @@ DO_AIGU = 523.25
 # Notes jouees par les boutons 1 a 8
 NOTES = [DO, RE, MI, FA, SOL, LA, SI, DO_AIGU]
 
-# Broches des boutons 1 a 8
+# Broches des boutons 1 a 8 configurees dans constantes.py
 boutons = [
-    Pin(15, Pin.IN, Pin.PULL_UP),
-    Pin(16, Pin.IN, Pin.PULL_UP),
-    Pin(17, Pin.IN, Pin.PULL_UP),
-    Pin(18, Pin.IN, Pin.PULL_UP),
-    Pin(19, Pin.IN, Pin.PULL_UP),
-    Pin(20, Pin.IN, Pin.PULL_UP),
-    Pin(21, Pin.IN, Pin.PULL_UP),
-    Pin(22, Pin.IN, Pin.PULL_UP),
+    Pin(PIN_BP1, Pin.IN, Pin.PULL_UP),
+    Pin(PIN_BP2, Pin.IN, Pin.PULL_UP),
+    Pin(PIN_BP3, Pin.IN, Pin.PULL_UP),
+    Pin(PIN_BP4, Pin.IN, Pin.PULL_UP),
+    Pin(PIN_BP5, Pin.IN, Pin.PULL_UP),
+    Pin(PIN_BP6, Pin.IN, Pin.PULL_UP),
+    Pin(PIN_BP7, Pin.IN, Pin.PULL_UP),
+    Pin(PIN_BP8, Pin.IN, Pin.PULL_UP),
 ]
 
 # Couleurs des LEDs 1 a 8
@@ -43,13 +48,13 @@ COULEURS = [
 ]
 
 # Ruban de 8 LEDs NeoPixel
-leds = Neopixel(8, 0, 14, "GRB")
+leds = Neopixel(8, 0, PIN_NEOPIXEL, "GRB")
 leds.brightness(15)
 leds.clear()
 leds.show()
 
 # Module I2S
-son = I2S(0, sck=Pin(8), ws=Pin(9), sd=Pin(7), mode=I2S.TX, bits=16, format=I2S.MONO, rate=22050, ibuf=4000)
+son = I2S(0, sck=Pin(PIN_SON_I2S_SCK), ws=Pin(PIN_SON_I2S_WS), sd=Pin(PIN_SON_I2S_SD), mode=I2S.TX, bits=16, format=I2S.MONO, rate=22050, ibuf=4000)
 
 
 def jouer_note(frequence):

@@ -11,17 +11,18 @@
 
 from machine import Pin
 from neopixel import Neopixel
+from constantes import PIN_BP1, PIN_BP2, PIN_NEOPIXEL
 import time
 import random
 
 # Boutons branches entre la broche et GND.
-# Chaque bouton utilise son propre numero de broche GPIO.
-bouton1 = Pin(16, Pin.IN, Pin.PULL_UP)
-bouton2 = Pin(17, Pin.IN, Pin.PULL_UP)
+# Broches des boutons configurees dans constantes.py.
+bouton1 = Pin(PIN_BP1, Pin.IN, Pin.PULL_UP)
+bouton2 = Pin(PIN_BP2, Pin.IN, Pin.PULL_UP)
 
-# Deux NeoPixels branches sur GPIO 13.
-# 2 = nombre de LEDs, 13 = broche GPIO utilisee par les LEDs.
-leds = Neopixel(2, 0, 13, "GRB")
+# Deux NeoPixels branches sur GPIO "PIN_NEOPIXEL".
+# 2 = nombre de LEDs, et PIN_NEOPIXEL = broche GPIO utilisee par les LEDs.
+leds = Neopixel(2, 0, PIN_NEOPIXEL, "GRB")
 
 # Les couleurs sont donnees dans l'ordre Rouge, Vert, Bleu.
 # Chaque nombre varie de 0 (eteint) a 255 (maximum).

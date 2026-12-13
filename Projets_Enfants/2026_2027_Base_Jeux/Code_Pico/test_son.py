@@ -2,6 +2,7 @@ import math
 import struct
 import time
 from machine import I2S, Pin
+from constantes import PIN_SON_I2S_SCK, PIN_SON_I2S_WS, PIN_SON_I2S_SD
 
 
 # FREQUENCES DES NOTES
@@ -37,7 +38,7 @@ def jouer_note(frequence):
 
 
 # Connexion au module I2S
-son = I2S(0, sck=Pin(8), ws=Pin(9), sd=Pin(7), mode=I2S.TX,
+son = I2S(0, sck=Pin(PIN_SON_I2S_SCK), ws=Pin(PIN_SON_I2S_WS), sd=Pin(PIN_SON_I2S_SD), mode=I2S.TX,
           bits=16, format=I2S.MONO, rate=22050, ibuf=4000)
 
 try:
