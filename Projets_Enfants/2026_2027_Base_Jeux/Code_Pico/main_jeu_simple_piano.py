@@ -1,3 +1,8 @@
+# PIANO SIMPLE A HUIT BOUTONS
+#
+# Chaque bouton joue une note de la gamme et allume la LED NeoPixel associee
+# pendant la lecture du son.
+
 import math
 import struct
 import time

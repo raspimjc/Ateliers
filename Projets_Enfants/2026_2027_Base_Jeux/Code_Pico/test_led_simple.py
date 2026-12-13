@@ -4,7 +4,7 @@ from machine import Pin
 
 #On choisit le Pin sur lequel on va monter la LED et on lui dit que c'est une sortie
 #(pas une entree de signal) c'est a dire que la sortie PIN va fournir l'energie pour commander la LED
-LED = Pin(6, Pin.OUT) 
+LED = Pin(25, Pin.OUT) 
 #On donne la valeur 1 à la sortie pour allumer la LED
 LED.value(1)
 #On lui dit de rester allumée pendant 3 secondes

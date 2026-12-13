@@ -8,7 +8,7 @@ import time
 from constantes import PIN_NEOPIXEL
 
 # declaration du ruban de leds
-NOMBRE_LEDS = 2
+NOMBRE_LEDS = 8
 leds = Neopixel(NOMBRE_LEDS, 0, PIN_NEOPIXEL, "GRB")
 
 # declaration de quelques couleurs (R,G,B) min 0 max 255
